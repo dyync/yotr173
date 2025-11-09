@@ -3016,28 +3016,31 @@ def create_app():
                     btn_vip_generate_point = gr.Button("POINT ERSTELLEN", variant="primary")
 
                 with gr.Row(visible=False) as row_vip_settings:
-                    vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Ölgemälde", label="Stil", show_label=False)
-                    vip_settings_text = gr.Textbox(value="",visible=False)
-                    
-                    with gr.Row(visible=False) as row_vip_settings_oil:
-                        with gr.Accordion("Oil", open=True):
-                            vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinselgröße")
-                            vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Pixel Radius")
-                            
-                    with gr.Row(visible=False) as row_vip_settings_aquarell:
-                        with gr.Accordion("Aquarell", open=True):
-                            vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
-                            vip_cv2_aquarell_radius = gr.Slider(0.1, 1, value=0.6, step=0.1, label="Radius")
-                                                    
-                    with gr.Row(visible=False) as row_vip_settings_bleistift:
-                        with gr.Accordion("Bleistift", open=True):
-                            vip_cv2_bleistift_pinsel = gr.Slider(5, 50, value=15, step=5, label="Pinsel")
-                                                    
-                    with gr.Row(visible=False) as row_vip_settings_point:
-                        with gr.Accordion("Pointillismus", open=True):
-                            vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Color")
+                    with gr.Accordion(("Einstellungen"), open=True, visible=True) as acc_vip_settings:
+                        
+                        with gr.Row(visible=True) as row_vip_selected:
+                            vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Ölgemälde", label="Stil", show_label=False)
+                            vip_settings_text = gr.Textbox(value="",visible=False)
+                        
+                        with gr.Row(visible=False) as row_vip_settings_oil:
+                            with gr.Accordion("Oil", open=True):
+                                vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinselgröße")
+                                vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Pixel Radius")
+                                
+                        with gr.Row(visible=False) as row_vip_settings_aquarell:
+                            with gr.Accordion("Aquarell", open=True):
+                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
+                                vip_cv2_aquarell_radius = gr.Slider(0.1, 1, value=0.6, step=0.1, label="Radius")
+                                                        
+                        with gr.Row(visible=False) as row_vip_settings_bleistift:
+                            with gr.Accordion("Bleistift", open=True):
+                                vip_cv2_bleistift_pinsel = gr.Slider(5, 50, value=15, step=5, label="Pinsel")
+                                                        
+                        with gr.Row(visible=False) as row_vip_settings_point:
+                            with gr.Accordion("Pointillismus", open=True):
+                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Color")
 
-            
+                
         
             
             vip_image_input.change(
@@ -3048,6 +3051,10 @@ def create_app():
                 get_vip_image_path,
                 vip_image_input,
                 vip_image_input_path
+            ).then(
+                lambda: gr.update(visible=True), 
+                None, 
+                row_vip_out
             ).then(
                 vip_generate_oil,
                 [vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius],
